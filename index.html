@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Dreamy Photobooth</title>
+
+  <link rel="stylesheet"
+  href="style.css">
+
+  <!-- Fonts -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+
+</head>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<body>
+
+  <!-- Sparkles -->
+
+  <div class="sparkle s1"></div>
+  <div class="sparkle s2"></div>
+  <div class="sparkle s3"></div>
+
+  <!-- Main Container -->
+
+  <div class="container">
+
+    <p class="small-text">
+      dreamy photobooth
+    </p>
+
+    <h1>
+      memories look prettier in pink
+    </h1>
+
+    <!-- Camera -->
+
+    <div class="camera-box">
+
+      <video
+      id="video"
+      autoplay
+      playsinline>
+      </video>
+
+      <canvas id="canvas"></canvas>
+
+    </div>
+
+    <!-- Filters -->
+
+    <div class="filters">
+
+      <button onclick="setFilter('normal')">
+        normal
+      </button>
+
+      <button onclick="setFilter('pink')">
+        dreamy pink
+      </button>
+
+      <button onclick="setFilter('bw')">
+        black & white
+      </button>
+
+      <button onclick="setFilter('vintage')">
+        vintage
+      </button>
+
+    </div>
+
+    <!-- Layout Modes -->
+
+    <div class="layout-options">
+
+      <button onclick="setMode(1)">
+        single
+      </button>
+
+      <button onclick="setMode(3)">
+        3 strip
+      </button>
+
+      <button onclick="setMode(4)">
+        4 strip
+      </button>
+
+    </div>
+
+    <!-- Caption -->
+
+    <input
+    type="text"
+    id="captionInput"
+    placeholder="write a cute caption...">
+
+    <!-- Capture -->
+
+    <button
+    class="capture-btn"
+    onclick="capturePhoto()">
+
+      capture memory
+
+    </button>
+
+    <!-- Photo Area -->
+
+    <div
+    class="photo-strip"
+    id="photoStrip">
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+<!-- Themes -->
+
+<div class="themes">
+
+  <button onclick="setTheme('pink')">
+    🎀 coquette
+  </button>
+
+  <button onclick="setTheme('y2k')">
+    💿 y2k
+  </button>
+
+  <button onclick="setTheme('dream')">
+    ☁️ dreamcore
+  </button>
+
+  <button onclick="setTheme('dark')">
+    🌙 midnight
+  </button>
+
+</div>
+<button onclick="downloadPhotos()">
+
+  download strip
+
+</button>
+<!-- Sticker Picker -->
+
+<div class="sticker-picker">
+
+  <span onclick="selectSticker('🎀')">🎀</span>
+
+  <span onclick="selectSticker('🌸')">🌸</span>
+
+  <span onclick="selectSticker('💿')">💿</span>
+
+  <span onclick="selectSticker('🦋')">🦋</span>
+
+  <span onclick="selectSticker('⭐')">⭐</span>
+
+  <span onclick="selectSticker('💌')">💌</span>
+
+  <span onclick="selectSticker('☁️')">☁️</span>
+
+  <span onclick="selectSticker('🫧')">🫧</span>
+
+  <span onclick="selectSticker('🖤')">🖤</span>
+
+</div>

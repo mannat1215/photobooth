@@ -1,0 +1,687 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+
+  background:
+  linear-gradient(
+    to bottom,
+    #fff0f5,
+    #ffd6e7
+  );
+
+  min-height:100vh;
+
+  overflow-x:hidden;
+
+  font-family:'Poppins', sans-serif;
+
+  color:#5c3a4a;
+
+  position:relative;
+}
+
+/* Sparkles */
+
+.sparkle{
+
+  position:absolute;
+
+  width:12px;
+  height:12px;
+
+  background:white;
+
+  border-radius:50%;
+
+  opacity:0.7;
+
+  animation:float 5s infinite ease-in-out;
+}
+
+.s1{
+  top:10%;
+  left:15%;
+}
+
+.s2{
+  top:20%;
+  right:18%;
+}
+
+.s3{
+  bottom:12%;
+  left:20%;
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-20px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* Main Container */
+
+.container{
+
+  width:100%;
+
+  min-height:100vh;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  padding:60px 20px;
+}
+
+/* Small Text */
+
+.small-text{
+
+  text-transform:uppercase;
+
+  letter-spacing:5px;
+
+  font-size:11px;
+
+  opacity:0.6;
+
+  margin-top:10px;
+}
+
+/* Title */
+
+h1{
+
+  margin-top:20px;
+
+  font-size:78px;
+
+  text-align:center;
+
+  max-width:900px;
+
+  font-family:'Sacramento', cursive;
+
+  color:#ff6fa5;
+
+  line-height:1.1;
+}
+
+/* Camera Box */
+
+.camera-box{
+
+  margin-top:50px;
+
+  background:
+  rgba(255,255,255,0.35);
+
+  padding:20px;
+
+  border-radius:30px;
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 10px 30px rgba(255,182,193,0.4);
+}
+
+/* Video */
+
+video{
+
+  width:700px;
+
+  max-width:90vw;
+
+  border-radius:20px;
+
+  transition:0.4s ease;
+
+  box-shadow:
+  0 10px 25px rgba(255,255,255,0.3);
+}
+
+/* Hidden Canvas */
+
+canvas{
+  display:none;
+}
+
+/* Filters */
+
+.filters{
+
+  margin-top:30px;
+
+  display:flex;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+}
+
+/* Layout Options */
+
+.layout-options{
+
+  margin-top:20px;
+
+  display:flex;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+}
+
+/* Buttons */
+
+button{
+
+  padding:12px 24px;
+
+  border:none;
+
+  border-radius:30px;
+
+  background:white;
+
+  color:#ff6fa5;
+
+  cursor:pointer;
+
+  font-weight:600;
+
+  transition:0.3s ease;
+
+  box-shadow:
+  0 5px 15px rgba(255,182,193,0.3);
+}
+
+button:hover{
+
+  transform:translateY(-3px);
+
+  background:#ff6fa5;
+
+  color:white;
+}
+
+/* Input */
+
+input{
+
+  margin-top:30px;
+
+  width:420px;
+
+  max-width:90vw;
+
+  padding:15px 20px;
+
+  border:none;
+
+  border-radius:30px;
+
+  outline:none;
+
+  background:white;
+
+  box-shadow:
+  0 5px 15px rgba(255,182,193,0.3);
+
+  color:#5c3a4a;
+
+  font-size:15px;
+}
+
+/* Capture Button */
+
+.capture-btn{
+
+  margin-top:25px;
+
+  font-size:15px;
+
+  padding:15px 35px;
+}
+
+/* Photo Area */
+
+.photo-strip{
+
+  margin-top:70px;
+
+  width:100%;
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+
+  gap:30px;
+
+  padding-bottom:50px;
+}
+
+/* Single Polaroid */
+
+.polaroid{
+
+  background:white;
+
+  padding:15px 15px 60px;
+
+  width:230px;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.15);
+
+  transform:rotate(-2deg);
+
+  transition:0.4s ease;
+}
+
+.polaroid:hover{
+
+  transform:
+  scale(1.03)
+  rotate(0deg);
+}
+
+/* Strip Box */
+
+.photo-strip-box{
+
+  background:white;
+
+  padding:15px 15px 55px;
+
+  width:240px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:12px;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.15);
+
+  transform:rotate(-2deg);
+
+  transition:0.4s ease;
+}
+
+.photo-strip-box:hover{
+
+  transform:
+  scale(1.03)
+  rotate(0deg);
+}
+
+/* Images */
+
+.polaroid img,
+.photo-strip-box img{
+
+  width:100%;
+
+  display:block;
+
+  border-radius:4px;
+}
+
+/* Caption */
+
+.caption{
+
+  margin-top:18px;
+
+  text-align:center;
+
+  font-family:'Sacramento', cursive;
+
+  font-size:30px;
+
+  color:#ff6fa5;
+}
+
+/* Countdown */
+
+.countdown{
+
+  position:fixed;
+
+  inset:0;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-size:120px;
+
+  color:white;
+
+  background:
+  rgba(255,182,193,0.25);
+
+  backdrop-filter:blur(3px);
+
+  z-index:9999;
+
+  font-family:'Sacramento', cursive;
+}
+
+/* Flash */
+
+.flash{
+
+  position:fixed;
+
+  inset:0;
+
+  background:white;
+
+  z-index:99999;
+
+  opacity:0.8;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+  h1{
+
+    font-size:52px;
+  }
+
+  .camera-box{
+
+    padding:12px;
+  }
+
+  button{
+
+    font-size:13px;
+  }
+
+  .caption{
+
+    font-size:24px;
+  }
+
+}
+
+/* Themes */
+
+.themes{
+
+  margin-top:35px;
+
+  display:flex;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+}
+/* Sticker Container */
+
+.stickers{
+
+  position:absolute;
+
+  inset:0;
+
+  pointer-events:none;
+}
+
+/* Sticker */
+
+.sticker{
+
+  position:absolute;
+
+  font-size:30px;
+
+  opacity:0.9;
+}
+
+/* Sticker Positions */
+
+.s-top-left{
+  top:8px;
+  left:8px;
+}
+
+.s-top-right{
+  top:8px;
+  right:8px;
+}
+
+.s-bottom-left{
+  bottom:45px;
+  left:8px;
+}
+
+.s-bottom-right{
+  bottom:45px;
+  right:8px;
+}
+/* =========================
+   STICKERS
+========================= */
+
+.polaroid,
+.photo-strip-box{
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+/* Sticker Container */
+
+.stickers{
+
+  position:absolute;
+
+  inset:0;
+
+  pointer-events:none;
+}
+
+/* Sticker */
+
+.sticker{
+
+  position:absolute;
+
+  font-size:28px;
+
+  filter:
+  drop-shadow(
+    0 2px 4px rgba(0,0,0,0.15)
+  );
+
+  animation:floatSticker 4s ease-in-out infinite;
+}
+
+/* Positions */
+
+.s-top-left{
+
+  top:8px;
+
+  left:8px;
+}
+
+.s-top-right{
+
+  top:8px;
+
+  right:8px;
+}
+
+.s-bottom-left{
+
+  bottom:50px;
+
+  left:8px;
+}
+
+.s-bottom-right{
+
+  bottom:50px;
+
+  right:8px;
+}
+
+/* Floating Animation */
+
+@keyframes floatSticker{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-5px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* Better Theme Glow */
+
+.photo-strip-box{
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #fff7fa
+  );
+}
+
+.polaroid{
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffffff,
+    #fff7fa
+  );
+}
+
+/* Pinterest Shadow */
+
+.polaroid,
+.photo-strip-box{
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* Hover */
+
+.polaroid:hover,
+.photo-strip-box:hover{
+
+  transform:
+  scale(1.03)
+  rotate(0deg);
+
+  transition:0.4s ease;
+}
+
+/* Cute Scroll */
+
+body::-webkit-scrollbar{
+
+  width:10px;
+}
+
+body::-webkit-scrollbar-thumb{
+
+  background:#ffb6d0;
+
+  border-radius:20px;
+}
+
+/* Cute Selection */
+
+::selection{
+
+  background:#ffb6d0;
+
+  color:white;
+}
+/* Sticker Picker */
+
+.sticker-picker{
+
+  margin-top:25px;
+
+  display:flex;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+
+  max-width:700px;
+}
+
+/* Sticker Buttons */
+
+.sticker-picker span{
+
+  font-size:34px;
+
+  cursor:pointer;
+
+  transition:0.3s ease;
+
+  user-select:none;
+}
+
+/* Hover */
+
+.sticker-picker span:hover{
+
+  transform:
+  scale(1.25)
+  rotate(-10deg);
+}
